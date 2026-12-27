@@ -50,7 +50,6 @@ export default function EnquiryForm({ compact = false }: { compact?: boolean }) 
       );
 
       setStatus("success");
-      form.reset();("success");
       form.reset();
     } catch (err) {
       setStatus("error");
