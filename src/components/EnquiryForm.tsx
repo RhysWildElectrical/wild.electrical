@@ -43,7 +43,14 @@ export default function EnquiryForm({ compact = false }: { compact?: boolean }) 
         throw new Error(body?.error || "Something went wrong sending your enquiry.");
       }
 
+            (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.(
+        "event",
+        "conversion",
+        { send_to: "AW-18484002372/NCimCI_L9tUdEMT87e1E" }
+      );
+
       setStatus("success");
+      form.reset();("success");
       form.reset();
     } catch (err) {
       setStatus("error");
