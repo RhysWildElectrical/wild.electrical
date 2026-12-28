@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import Container from "@/components/Container";
 import { services } from "@/lib/site";
@@ -37,8 +38,11 @@ export default function ServicesPage() {
               </a>
             ))}
           </div>
-
-          <div className="mt-12 space-y-16">
+          <div className="mt-8">
+            <Link href="/services/switchboard-upgrades" className="text-sm font-bold text-wild-pink">
+              Switchboard upgrades for homes and businesses →
+            </Link>
+          </div>          <div className="mt-12 space-y-16">
             {services.map((s) => (
               <div
                 key={s.slug}
