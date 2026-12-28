@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Electrician in South Australia | Wild Electrical",
+  description:
+    "Licensed South Australian electricians for homes, businesses, industry, solar and air conditioning. Contact Wild Electrical for a quote.",
+};
 import Container from "@/components/Container";
 import ServiceCard from "@/components/ServiceCard";
 import { services, site } from "@/lib/site";
