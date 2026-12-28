@@ -30,12 +30,25 @@ export async function POST(req: NextRequest) {
     phone?: unknown;
     suburb?: unknown;
     message?: unknown;
+    turnstileToken?: unknown;
   };
 
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  }
+
+  // Check with Cloudflare that a real person sent this.
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (secret) {
+    const passed = await verifyTurnstile(secret, String(body.turnstileToken || ""));
+    if (!passed) {
+      return NextResponse.json(
+        { error: "Security check failed. Please wait a moment and try again." },
+        { status: 400 }
+      );
+    }
   }
 
   const name = String(body.name || "").trim();
@@ -97,6 +110,21 @@ export async function POST(req: NextRequest) {
       { error: "Failed to send enquiry. Please try calling or emailing us directly." },
       { status: 500 }
     );
+  }
+}
+
+async function verifyTurnstile(secret: string, token: string) {
+  if (!token) return false;
+  try {
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      body: new URLSearchParams({ secret, response: token }),
+    });
+    const result = await res.json();
+    return result.success === true;
+  } catch (err) {
+    console.error("Turnstile check failed:", err);
+    return false;
   }
 }
 
