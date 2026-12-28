@@ -1,138 +1,198 @@
-import { NextRequest, NextResponse } from "next/server";
+"use client";
 
-// Sends enquiry form submissions via Resend's REST API.
-// Verified against Resend's own docs (resend.com/docs/api-reference/emails/send-email)
-// and pricing page (resend.com/pricing) on 2026-08-24 — go re-check if this is being
-// read much later, terms/limits can change.
-//
-// Required setup before this works (see SETUP.md in the repo root):
-// 1. Create a free Resend account (free tier: 100 emails/day, 3,000/month as of the date above).
-// 2. Verify the wildelectrical.au domain in Resend (adds DNS records).
-// 3. Set RESEND_API_KEY and ENQUIRY_TO_EMAIL as environment variables in Vercel.
+import Script from "next/script";
+import { FormEvent, useEffect, useRef, useState } from "react";
 
-const RESEND_API_URL = "https://api.resend.com/emails";
+type Status = "idle" | "submitting" | "success" | "error";
 
-export async function POST(req: NextRequest) {
-  const apiKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.ENQUIRY_TO_EMAIL || "rhys@wildelectrical.au";
-  const fromEmail = process.env.ENQUIRY_FROM_EMAIL || "enquiries@wildelectrical.au";
-
-  if (!apiKey) {
-    return NextResponse.json(
-      { error: "Enquiry form is not configured yet (missing RESEND_API_KEY)." },
-      { status: 500 }
-    );
-  }
-
-  let body: {
-    name?: unknown;
-    email?: unknown;
-    phone?: unknown;
-    suburb?: unknown;
-    message?: unknown;
-    turnstileToken?: unknown;
+type TrackingWindow = Window & {
+  gtag?: (...args: unknown[]) => void;
+  turnstile?: {
+    render: (el: HTMLElement, options: { sitekey: string }) => string;
+    reset: (id: string) => void;
+    remove: (id: string) => void;
   };
+};
 
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+
+export default function EnquiryForm({ compact = false }: { compact?: boolean }) {
+  const [status, setStatus] = useState<Status>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+  const widgetRef = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string | null>(null);
+
+  function showTurnstile() {
+    const { turnstile } = window as TrackingWindow;
+    if (!siteKey || !turnstile || !widgetRef.current || widgetId.current) return;
+    widgetId.current = turnstile.render(widgetRef.current, { sitekey: siteKey });
   }
 
-  // Check with Cloudflare that a real person sent this.
-  const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (secret) {
-    const passed = await verifyTurnstile(secret, String(body.turnstileToken || ""));
-    if (!passed) {
-      return NextResponse.json(
-        { error: "Security check failed. Please wait a moment and try again." },
-        { status: 400 }
-      );
+  useEffect(() => {
+    return () => {
+      if (widgetId.current) (window as TrackingWindow).turnstile?.remove(widgetId.current);
+      widgetId.current = null;
+    };
+  }, []);
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setStatus("submitting");
+    setErrorMessage("");
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    // Honeypot field — bots tend to fill every input, real users never see it.
+    if (data.get("company")) {
+      setStatus("success");
+      form.reset();
+      return;
+    }
+
+    const payload = {
+      name: data.get("name"),
+      email: data.get("email"),
+      phone: data.get("phone"),
+      suburb: data.get("suburb"),
+      message: data.get("message"),
+      turnstileToken: data.get("cf-turnstile-response"),
+    };
+
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body?.error || "Something went wrong sending your enquiry.");
+      }
+
+      (window as TrackingWindow).gtag?.("event", "conversion", {
+        send_to: "AW-18484002372/NCimCI_L9tUdEMT87e1E",
+      });
+
+      setStatus("success");
+      form.reset();
+    } catch (err) {
+      // Each token only works once, so get a fresh one before a retry.
+      if (widgetId.current) (window as TrackingWindow).turnstile?.reset(widgetId.current);
+      setStatus("error");
+      setErrorMessage(err instanceof Error ? err.message : "Something went wrong.");
     }
   }
 
-  const name = String(body.name || "").trim();
-  const email = String(body.email || "").trim();
-  const phone = String(body.phone || "").trim();
-  const suburb = String(body.suburb || "").trim();
-  const message = String(body.message || "").trim();
-
-  if (!name || !email || !phone) {
-    return NextResponse.json(
-      { error: "Name, email and phone are required." },
-      { status: 400 }
+  if (status === "success") {
+    return (
+      <div className="rounded-2xl border-2 border-wild-sky bg-wild-sky/10 p-6 text-center">
+        <p className="font-display text-xl text-wild-purple">Thanks, got it!</p>
+        <p className="mt-2 text-sm text-wild-ink/80">
+          Your enquiry has been sent. We&apos;ll be in touch shortly.
+        </p>
+      </div>
     );
   }
 
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailPattern.test(email)) {
-    return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 });
-  }
+  return (
+    <form onSubmit={handleSubmit} className="space-y-4">
+      {/* Honeypot — hidden from real users */}
+      <div className="hidden" aria-hidden="true">
+        <label>
+          Company
+          <input type="text" name="company" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
 
-  const html = `
-    <h2>New enquiry from wildelectrical.au</h2>
-    <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-    <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-    <p><strong>Phone:</strong> ${escapeHtml(phone)}</p>
-    ${suburb ? `<p><strong>Suburb:</strong> ${escapeHtml(suburb)}</p>` : ""}
-    ${message ? `<p><strong>Message:</strong><br/>${escapeHtml(message).replace(/\n/g, "<br/>")}</p>` : ""}
-  `;
+      <div className={`grid gap-4 ${compact ? "" : "sm:grid-cols-2"}`}>
+        <div>
+          <label htmlFor="name" className="mb-1 block text-sm font-semibold">
+            Name *
+          </label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            required
+            className="w-full rounded-lg border border-black/15 bg-white px-4 py-2.5 text-wild-ink outline-none focus:border-wild-pink focus:ring-2 focus:ring-wild-pink/30"
+          />
+        </div>
+        <div>
+          <label htmlFor="phone" className="mb-1 block text-sm font-semibold">
+            Phone *
+          </label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            required
+            className="w-full rounded-lg border border-black/15 bg-white px-4 py-2.5 text-wild-ink outline-none focus:border-wild-pink focus:ring-2 focus:ring-wild-pink/30"
+          />
+        </div>
+      </div>
 
-  try {
-    const res = await fetch(RESEND_API_URL, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: `Wild Electrical Website <${fromEmail}>`,
-        to: [toEmail],
-        reply_to: email,
-        subject: `New enquiry from ${name}`,
-        html,
-      }),
-    });
+      <div className={`grid gap-4 ${compact ? "" : "sm:grid-cols-2"}`}>
+        <div>
+          <label htmlFor="email" className="mb-1 block text-sm font-semibold">
+            Email *
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            className="w-full rounded-lg border border-black/15 bg-white px-4 py-2.5 text-wild-ink outline-none focus:border-wild-pink focus:ring-2 focus:ring-wild-pink/30"
+          />
+        </div>
+        <div>
+          <label htmlFor="suburb" className="mb-1 block text-sm font-semibold">
+            Suburb
+          </label>
+          <input
+            id="suburb"
+            name="suburb"
+            type="text"
+            className="w-full rounded-lg border border-black/15 bg-white px-4 py-2.5 text-wild-ink outline-none focus:border-wild-pink focus:ring-2 focus:ring-wild-pink/30"
+          />
+        </div>
+      </div>
 
-    if (!res.ok) {
-      const errBody = await res.text();
-      console.error("Resend API error:", res.status, errBody);
-      return NextResponse.json(
-        { error: "Failed to send enquiry. Please try calling or emailing us directly." },
-        { status: 502 }
-      );
-    }
+      <div>
+        <label htmlFor="message" className="mb-1 block text-sm font-semibold">
+          Tell us a bit about the job
+        </label>
+        <textarea
+          id="message"
+          name="message"
+          rows={compact ? 3 : 5}
+          className="w-full rounded-lg border border-black/15 bg-white px-4 py-2.5 text-wild-ink outline-none focus:border-wild-pink focus:ring-2 focus:ring-wild-pink/30"
+        />
+      </div>
 
-    return NextResponse.json({ ok: true });
-  } catch (err) {
-    console.error("Enquiry send failed:", err);
-    return NextResponse.json(
-      { error: "Failed to send enquiry. Please try calling or emailing us directly." },
-      { status: 500 }
-    );
-  }
-}
+      {siteKey && (
+        <>
+          <Script
+            src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+            strategy="afterInteractive"
+            onReady={showTurnstile}
+          />
+          <div ref={widgetRef} />
+        </>
+      )}
 
-async function verifyTurnstile(secret: string, token: string) {
-  if (!token) return false;
-  try {
-    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-      method: "POST",
-      body: new URLSearchParams({ secret, response: token }),
-    });
-    const result = await res.json();
-    return result.success === true;
-  } catch (err) {
-    console.error("Turnstile check failed:", err);
-    return false;
-  }
-}
+      {status === "error" && (
+        <p className="text-sm font-semibold text-wild-pink">{errorMessage}</p>
+      )}
 
-function escapeHtml(str: string) {
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
+      <button
+        type="submit"
+        disabled={status === "submitting"}
+        className="w-full rounded-full bg-wild-pink px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:brightness-110 disabled:opacity-60 sm:w-auto"
+      >
+        {status === "submitting" ? "Sending…" : "Send Enquiry"}
+      </button>
+    </form>
+  );
 }
