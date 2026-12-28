@@ -3,9 +3,9 @@ import Container from "@/components/Container";
 import { services } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Services | Wild Electrical",
+  title: "Electrical Services South Australia | Wild Electrical",
   description:
-    "Residential, commercial, industrial and solar electrical services, plus new homes, renovations, utility-scale solar farm maintenance and instrumentation.",
+    "Switchboard upgrades, rewiring, new builds, solar, air conditioning and industrial electrical work across South Australia. Request a quote.",
 };
 
 export default function ServicesPage() {
