@@ -32,12 +32,12 @@ export default function Home() {
             Residential · Commercial · Industrial · Solar · Air Conditioning
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] sm:text-6xl">
-                        Your Local South Australian electricians.
+                        Your Local South Australian Electricians.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-white/85">
                         Wild Electrical covers homes, offices, industrial sites and solar
             across South Australia: Renovations, New Builds, Fault Finding and everything in
-            between..
+            between.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
