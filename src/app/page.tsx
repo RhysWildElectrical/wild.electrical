@@ -32,7 +32,7 @@ export default function Home() {
             Residential · Commercial · Industrial · Solar · Air Conditioning
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] sm:text-6xl">
-            Professional electrical work done right, from first fix to fault-finding.
+                        Your Local South Australian electricians.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-white/85">
                         Wild Electrical covers homes, offices, industrial sites and solar
