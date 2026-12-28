@@ -35,8 +35,9 @@ export default function Home() {
             Professional electrical work done right, from first fix to fault-finding.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-white/85">
-            Wild Electrical covers homes, offices, industrial buildings and
-            solar: new builds, renovations, and everything in the middle.
+                        Wild Electrical covers homes, offices, industrial sites and solar
+            across South Australia: Renovations, New Builds, Fault Finding and everything in
+            between..
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
