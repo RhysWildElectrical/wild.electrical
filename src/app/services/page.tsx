@@ -13,7 +13,9 @@ export default function ServicesPage() {
     <>
       <section className="bg-wild-purple py-16 text-white sm:py-20">
         <Container>
-          <h1 className="font-display text-4xl sm:text-5xl">Services</h1>
+                    <h1 className="font-display text-4xl sm:text-5xl">
+            Electrical Services in South Australia
+          </h1>
           <p className="mt-4 max-w-2xl text-white/80">
             Electrical work across every scale: residential, commercial,
             industrial, solar and air conditioning, including utility-scale
