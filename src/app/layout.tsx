@@ -31,7 +31,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'AW-18484002372');
-          `}
+                        document.addEventListener('click', function (e) {
+              var link = e.target.closest && e.target.closest('a[href^="tel:"]');
+              if (link) {
+                gtag('event', 'conversion', {'send_to': 'AW-18484002372/0aUkCO_lztYdEMT87e1E'});
+              }
+            }, true);          `}
         </Script>
       </body>
     </html>
