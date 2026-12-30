@@ -11,7 +11,7 @@ export const site = {
   address: "South Australia",
   abn: "98 749 910 248",
   licence: "PGE228784",
-  hours: "24/7",
+  hours: 7am to 5pm, with 24-hour callouts available.
   social: {
     facebook: "",
     instagram: "",
