@@ -58,7 +58,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <dt className="font-semibold text-wild-ink/60">Hours</dt>
-                                <dd>24/7 callouts available.</dd>
+                               <dd>{site.hours}</dd>
               </div>
             </dl>
           </div>
