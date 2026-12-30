@@ -27,6 +27,29 @@ const work = [
   "Testing and providing a certificate of compliance",
 ];
 
+const jobs = [
+  {
+    src: "/projects/switchboard-mt-barker.jpg",
+    title: "Mount Barker",
+    text: "A complete switchboard upgrade.",
+  },
+  {
+    src: "/projects/switchboard-mclaren-vale.jpg",
+    title: "McLaren Vale café",
+    text: "A brand new switchboard with clearly labelled circuits.",
+  },
+  {
+    src: "/projects/switchboard-aldinga.jpg",
+    title: "Aldinga",
+    text: "A brand new switchboard for a new home.",
+  },
+  {
+    src: "/projects/1568c729-f362-4d07-8d65-999536fd3188.jpeg",
+    title: "Residential switchboard",
+    text: "Neat, tidy wiring inside the board.",
+  },
+];
+
 export default function SwitchboardUpgradesPage() {
   return (
     <>
@@ -79,20 +102,27 @@ export default function SwitchboardUpgradesPage() {
       <section className="pb-14 sm:pb-20">
         <Container>
           <h2 className="font-display text-2xl text-wild-purple">
-            Recent work: McLaren Vale
+            Recent switchboard work
           </h2>
-          <p className="mt-3 mb-6 max-w-2xl">
-            A brand new switchboard for a McLaren Vale café, with clearly
-            labelled circuits for the kitchen and equipment.
-          </p>
-          <Image
-            src="/projects/switchboard-mclaren-vale.jpg"
-            alt="New café switchboard with labelled circuit breakers in McLaren Vale"
-            width={1199}
-            height={1600}
-            sizes="(min-width: 640px) 448px, 100vw"
-            className="h-auto w-full max-w-md rounded-2xl"
-          />
+          <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {jobs.map((job) => (
+              <figure key={job.src}>
+                <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-wild-fog">
+                  <Image
+                    src={job.src}
+                    alt={`${job.title}: ${job.text}`}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-contain"
+                  />
+                </div>
+                <figcaption className="mt-3 text-sm">
+                  <strong className="block text-wild-purple">{job.title}</strong>
+                  {job.text}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </Container>
       </section>
     </>
