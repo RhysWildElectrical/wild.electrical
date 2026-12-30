@@ -4,8 +4,9 @@ import EnquiryForm from "@/components/EnquiryForm";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact | Wild Electrical",
-  description: "Get in touch with Wild Electrical for a quote.",
+  title: "Electrician Mount Barker | Contact Wild Electrical",
+  description:
+    "Contact Wild Electrical, based in Mount Barker, servicing the Adelaide Hills, Metropolitan Adelaide and Fleurieu Peninsula. Request a quote.",
 };
 
 export default function ContactPage() {
@@ -13,9 +14,15 @@ export default function ContactPage() {
     <>
       <section className="bg-wild-purple py-16 text-white sm:py-20">
         <Container>
-          <h1 className="font-display text-4xl sm:text-5xl">Contact</h1>
+          <h1 className="font-display text-4xl sm:text-5xl">
+            Contact Your Mount Barker Electrician
+          </h1>
           <p className="mt-4 max-w-2xl text-white/80">
-            Send an enquiry and we&apos;ll get back to you, or call us directly.
+            Wild Electrical is based in Mount Barker and services the Adelaide
+            Hills, Metropolitan Adelaide and the Fleurieu Peninsula. Send an
+            enquiry or call us about switchboard upgrades, new homes,
+            renovations, solar, air conditioning, and commercial or industrial
+            work.
           </p>
         </Container>
       </section>
@@ -42,12 +49,16 @@ export default function ContactPage() {
                 </dd>
               </div>
               <div>
-                <dt className="font-semibold text-wild-ink/60">Service Area</dt>
-                <dd>{site.serviceArea}</dd>
+                <dt className="font-semibold text-wild-ink/60">Based In</dt>
+                <dd>Mount Barker, South Australia</dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-wild-ink/60">Service Areas</dt>
+                <dd>Adelaide Hills, Metropolitan Adelaide and Fleurieu Peninsula</dd>
               </div>
               <div>
                 <dt className="font-semibold text-wild-ink/60">Hours</dt>
-                <dd>{site.hours}</dd>
+                                <dd>24/7 callouts available.</dd>
               </div>
             </dl>
           </div>
