@@ -61,9 +61,9 @@ export default function AboutPage() {
             </div>            </p>
           </div>
           <div className="rounded-2xl bg-wild-fog p-6">
-            <h3 className="font-display text-lg text-wild-purple">
+            <h2 className="font-display text-lg text-wild-purple">
               Business Details
-            </h3>
+            </h2>
             <dl className="mt-4 space-y-3 text-sm">
               <div>
                 <dt className="font-semibold text-wild-ink/60">Licence</dt>
@@ -75,7 +75,7 @@ export default function AboutPage() {
               </div>
               <div>
                 <dt className="font-semibold text-wild-ink/60">Service Area</dt>
-                <dd>{site.serviceArea}</dd>
+                <dd>Adelaide Hills, Metropolitan Adelaide and Fleurieu Peninsula</dd>
               </div>
               <div>
                 <dt className="font-semibold text-wild-ink/60">Hours</dt>
