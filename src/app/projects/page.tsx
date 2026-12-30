@@ -26,25 +26,25 @@ const projects = [
     src: "/projects/bedroom-lighting.jpg",
     alt: "Bedroom with recessed ceiling LED lighting and hanging bedside pendants",
     blurb:
-      "Bedroom feature lighting with indirect LED strip lighting in the recessed ceiling, downlights and bedside hanging pendants.",
+      "Mitcham: Bedroom feature lighting with indirect LED strip lighting in the recessed ceiling, downlights and bedside hanging pendants.",
   },
   {
     src: "/projects/project-1.jpg",
     alt: "Kitchen renovation electrical fit-out, character home",
     blurb:
-      "Linear LED strip lighting, pendant drops over the island, and power points built into the benchtop.",
+      "Norwood: Complete Home Renovation fully rewired with Linear LED lighting.",
   },
   {
     src: "/projects/project-2.jpg",
     alt: "Kitchen renovation electrical fit-out, contemporary home",
     blurb:
-      "Feature pendant lighting, under-cabinet task lighting, and power provisions throughout.",
+      "Mt Barker: Feature pendant lighting, New Downlights and power throughout.",
   },
   {
     src: "/projects/project-3.jpg",
     alt: "Kitchen renovation electrical fit-out, hillside home",
     blurb:
-      "Electrical fit-out including recessed downlighting and bench-top power points.",
+      "Wattle Park: Brand New Kitchen overlooking the city, including downlights, New Switches and Power Points.",
   },
 ];
 
