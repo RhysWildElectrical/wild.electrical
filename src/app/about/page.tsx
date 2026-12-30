@@ -3,8 +3,9 @@ import Container from "@/components/Container";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About | Wild Electrical",
-  description: "About Wild Electrical.",
+  title: "About Wild Electrical | Adelaide Hills Based Electrician",
+  description:
+    "Wild Electrical is located in Mount Barker and services the Adelaide Hills, Metropolitan Adelaide and Fleurieu Peninsula.",
 };
 
 export default function AboutPage() {
@@ -24,7 +25,10 @@ export default function AboutPage() {
               efficient electrical projects with a commitment to
               communication and high-quality work for your peace of mind.
             </p>
-            <p className="mt-4 text-wild-ink/75">
+                        <p className="mb-4 text-wild-ink/75">
+              We are based in Mount Barker and work across the Adelaide Hills,
+              Metropolitan Adelaide and the Fleurieu Peninsula.
+            </p>            <p className="mt-4 text-wild-ink/75">
               Founded on the belief that everyone deserves honest,
               transparent advice, professional workmanship and reliability.
             </p>
@@ -47,7 +51,14 @@ export default function AboutPage() {
             </p>
             <p className="mt-6 font-display text-xl text-wild-pink">
               GO WILD
-            </p>
+                          <div className="mt-8 flex flex-wrap gap-4">
+              <a href="/contact" className="rounded-full bg-wild-pink px-7 py-3.5 text-sm font-bold uppercase text-white">
+                Get a Quote
+              </a>
+              <a href={site.phoneHref} className="rounded-full border-2 border-wild-purple px-7 py-3.5 text-sm font-bold text-wild-purple">
+                Call {site.phone}
+              </a>
+            </div>            </p>
           </div>
           <div className="rounded-2xl bg-wild-fog p-6">
             <h3 className="font-display text-lg text-wild-purple">
