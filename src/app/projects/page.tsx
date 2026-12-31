@@ -6,10 +6,15 @@ import Container from "@/components/Container";
 export const metadata: Metadata = {
   title: "Electrical Projects Adelaide & Hills | Wild Electrical",
   description:
-    "Recent Wild Electrical work: feature lighting, LED strips and kitchen electrical fit-outs across Adelaide and the Adelaide Hills.",
+    "Recent Wild Electrical work: EV charger installation, feature lighting and kitchen electrical fit-outs across Adelaide and the Adelaide Hills.",
 };
 
 const projects = [
+  {
+    src: "/projects/tesla-ev-charger.jpg",
+    alt: "Tesla three-phase EV charger installed on a wall in Mitcham",
+    blurb: "Mitcham: three-phase Tesla EV charger installation.",
+  },
   {
     src: "/projects/mitcham-kitchen.jpg",
     alt: "Kitchen with downlights and LED strip lighting in Mitcham",
@@ -58,8 +63,8 @@ export default function ProjectsPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-white/80">
             Recent work by Wild Electrical across Metropolitan Adelaide, the
-            Adelaide Hills and the Fleurieu Peninsula, including feature
-            lighting and kitchen electrical fit-outs.
+            Adelaide Hills and the Fleurieu Peninsula, including EV charger
+            installation, feature lighting and kitchen electrical fit-outs.
           </p>
         </Container>
       </section>
