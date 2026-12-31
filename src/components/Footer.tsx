@@ -86,6 +86,23 @@ export default function Footer() {
             <li>{site.address}</li>
             <li>{site.hours}</li>
           </ul>
+          <ul className="mt-4 space-y-2 text-sm text-white/80">
+            <li>
+              <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                Facebook
+              </a>
+            </li>
+            <li>
+              <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                Instagram
+              </a>
+            </li>
+            <li>
+              <a href={site.social.googleReview} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                Leave us a Google review
+              </a>
+            </li>
+          </ul>
         </div>
       </Container>
 
