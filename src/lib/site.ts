@@ -17,7 +17,6 @@ export const site = {
     instagram: "https://www.instagram.com/wild_electrical/",
     googleReview: "https://g.page/r/CVk3Qfa-aAiAEBM/review",
   },
-  },
 };
 
 export const navLinks = [
