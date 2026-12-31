@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { FaFacebook, FaInstagram } from "react-icons/fa";
 import Container from "./Container";
 import { navLinks, site } from "@/lib/site";
 
@@ -48,6 +49,27 @@ export default function Header() {
           >
             Get a Quote
           </Link>
+        </div>
+
+        <div className="flex items-center gap-4 md:hidden xl:flex">
+          <a
+            href={site.social.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Wild Electrical on Facebook"
+            className="text-white transition hover:text-wild-sky"
+          >
+            <FaFacebook className="h-7 w-7" />
+          </a>
+          <a
+            href={site.social.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Wild Electrical on Instagram"
+            className="text-white transition hover:text-wild-sky"
+          >
+            <FaInstagram className="h-7 w-7" />
+          </a>
         </div>
 
         <button
