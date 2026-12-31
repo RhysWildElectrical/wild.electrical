@@ -9,52 +9,81 @@ export const metadata: Metadata = {
     "Recent Wild Electrical work: EV charger installation, feature lighting and kitchen electrical fit-outs across Adelaide and the Adelaide Hills.",
 };
 
-const projects = [
+const suburbs = [
   {
-    src: "/projects/mitcham-alfresco.jpg",
-    alt: "Alfresco with ceiling fan, outdoor heaters and downlights in Mitcham",
-    blurb: "Mitcham: alfresco electrical including ceiling fan, outdoor heaters and downlights.",
+    name: "Flaxley",
+    projects: [
+      {
+        src: "/projects/flaxley-kitchen.jpg",
+        alt: "Green and timber kitchen with downlights in Flaxley",
+        blurb: "Kitchen electrical including downlights and power points.",
+      },
+      {
+        src: "/projects/flaxley-living.jpg",
+        alt: "Open plan living area and kitchen with downlights in Flaxley",
+        blurb: "Downlights throughout the open plan living and kitchen area.",
+      },
+    ],
   },
   {
-    src: "/projects/tesla-ev-charger.jpg",
-    alt: "Tesla three-phase EV charger installed on a wall in Mitcham",
-    blurb: "Mitcham: three-phase Tesla EV charger installation.",
+    name: "Mitcham",
+    projects: [
+      {
+        src: "/projects/mitcham-alfresco.jpg",
+        alt: "Alfresco with ceiling fan, outdoor heaters and downlights in Mitcham",
+        blurb: "Alfresco electrical including ceiling fan, outdoor heaters and downlights.",
+      },
+      {
+        src: "/projects/tesla-ev-charger.jpg",
+        alt: "Tesla three-phase EV charger installed on a wall in Mitcham",
+        blurb: "Three-phase Tesla EV charger installation.",
+      },
+      {
+        src: "/projects/mitcham-kitchen.jpg",
+        alt: "Kitchen with downlights and LED strip lighting in Mitcham",
+        blurb: "Kitchen lighting including recessed downlights and LED strip lighting.",
+      },
+      {
+        src: "/projects/mitcham-living.jpg",
+        alt: "Living area with pendant light and lit stairs in Mitcham",
+        blurb: "Feature pendant, recessed downlights and LED strip lighting on the stairs.",
+      },
+      {
+        src: "/projects/bedroom-lighting.jpg",
+        alt: "Bedroom with recessed ceiling LED lighting and hanging bedside pendants",
+        blurb: "Bedroom feature lighting with indirect LED strip lighting in the recessed ceiling, downlights and bedside hanging pendants.",
+      },
+    ],
   },
   {
-    src: "/projects/mitcham-kitchen.jpg",
-    alt: "Kitchen with downlights and LED strip lighting in Mitcham",
-    blurb:
-      "Mitcham: kitchen lighting including recessed downlights and LED strip lighting.",
+    name: "Mount Barker",
+    projects: [
+      {
+        src: "/projects/project-2.jpg",
+        alt: "Kitchen renovation electrical fit-out, contemporary home",
+        blurb: "Feature pendant lighting, new downlights and power throughout.",
+      },
+    ],
   },
   {
-    src: "/projects/mitcham-living.jpg",
-    alt: "Living area with pendant light and lit stairs in Mitcham",
-    blurb:
-      "Mitcham: feature pendant, recessed downlights and LED strip lighting on the stairs.",
+    name: "Norwood",
+    projects: [
+      {
+        src: "/projects/project-1.jpg",
+        alt: "Kitchen renovation electrical fit-out, character home",
+        blurb: "Complete home renovation, fully rewired with linear LED lighting.",
+      },
+    ],
   },
   {
-    src: "/projects/bedroom-lighting.jpg",
-    alt: "Bedroom with recessed ceiling LED lighting and hanging bedside pendants",
-    blurb:
-      "Mitcham: Bedroom feature lighting with indirect LED strip lighting in the recessed ceiling, downlights and bedside hanging pendants.",
-  },
-  {
-    src: "/projects/project-1.jpg",
-    alt: "Kitchen renovation electrical fit-out, character home",
-    blurb:
-      "Norwood: Complete Home Renovation fully rewired with Linear LED lighting.",
-  },
-  {
-    src: "/projects/project-2.jpg",
-    alt: "Kitchen renovation electrical fit-out, contemporary home",
-    blurb:
-      "Mt Barker: Feature pendant lighting, New Downlights and power throughout.",
-  },
-  {
-    src: "/projects/project-3.jpg",
-    alt: "Kitchen renovation electrical fit-out, hillside home",
-    blurb:
-      "Wattle Park: Brand New Kitchen overlooking the city, including downlights, New Switches and Power Points.",
+    name: "Wattle Park",
+    projects: [
+      {
+        src: "/projects/project-3.jpg",
+        alt: "Kitchen renovation electrical fit-out, hillside home",
+        blurb: "Brand new kitchen overlooking the city, including downlights, new switches and power points.",
+      },
+    ],
   },
 ];
 
@@ -76,22 +105,31 @@ export default function ProjectsPage() {
 
       <section className="py-14 sm:py-20">
         <Container>
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((p) => (
-              <div
-                key={p.src}
-                className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm"
-              >
-                <div className="relative aspect-[4/3]">
-                  <Image
-                    src={p.src}
-                    alt={p.alt}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover"
-                  />
+          <div className="space-y-14">
+            {suburbs.map((suburb) => (
+              <div key={suburb.name}>
+                <h2 className="font-display text-2xl text-wild-purple sm:text-3xl">
+                  {suburb.name}
+                </h2>
+                <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                  {suburb.projects.map((p) => (
+                    <div
+                      key={p.src}
+                      className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm"
+                    >
+                      <div className="relative aspect-[4/3]">
+                        <Image
+                          src={p.src}
+                          alt={p.alt}
+                          fill
+                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                          className="object-cover"
+                        />
+                      </div>
+                      <p className="p-5 text-sm text-wild-ink/75">{p.blurb}</p>
+                    </div>
+                  ))}
                 </div>
-                <p className="p-5 text-sm text-wild-ink/75">{p.blurb}</p>
               </div>
             ))}
           </div>
