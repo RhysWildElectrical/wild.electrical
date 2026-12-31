@@ -64,8 +64,8 @@ export default function Home() {
               What We Do
             </h2>
             <p className="mt-3 text-wild-ink/75">
-              From a single power point all the way to utility-scale solar
-              farm maintenance, Wild Electrical handles it.
+              From a single power point to a full commercial or industrial
+              fit-out, Wild Electrical handles it.
             </p>
           </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
@@ -119,42 +119,6 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Utility-scale / instrumentation */}
-      <section className="py-16 sm:py-24">
-        <Container className="grid items-center gap-10 lg:grid-cols-2">
-          <div className="order-2 grid gap-6 sm:grid-cols-2 lg:order-1">
-            <ServiceCard
-              service={services.find((s) => s.slug === "utility-scale-solar")!}
-              href="/services#utility-scale-solar"
-            />
-            <ServiceCard
-              service={services.find((s) => s.slug === "instrumentation")!}
-              href="/services#instrumentation"
-            />
-          </div>
-          <div className="order-1 lg:order-2">
-            <p className="font-display text-sm uppercase tracking-[0.2em] text-wild-sky">
-              Large-scale &amp; specialised
-            </p>
-            <h2 className="mt-3 font-display text-3xl text-wild-purple sm:text-4xl">
-              Solar Farm Maintenance &amp; Instrumentation
-            </h2>
-            <p className="mt-4 text-wild-ink/75">
-              Beyond standard electrical work, Wild Electrical provides
-              maintenance and fault finding for utility-scale solar farms,
-              plus installation and maintenance of process instrumentation
-              including weather station sensors.
-            </p>
-            <Link
-              href="/services#utility-scale-solar"
-              className="mt-6 inline-block text-sm font-bold text-wild-pink"
-            >
-              Learn more →
-            </Link>
-          </div>
-        </Container>
-      </section>
-
       {/* Why choose us */}
       <section className="bg-wild-purple py-16 text-white sm:py-24">
         <Container>
@@ -173,8 +137,7 @@ export default function Home() {
             <div className="text-center">
               <h3 className="font-display text-lg">Every Scale</h3>
               <p className="mt-2 text-sm text-white/75">
-                From a single home to industrial sites and utility-scale
-                solar.
+                From a single home to commercial and industrial sites.
               </p>
             </div>
             <div className="text-center">
