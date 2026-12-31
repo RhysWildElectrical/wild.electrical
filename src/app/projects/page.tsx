@@ -26,6 +26,21 @@ const suburbs = [
     ],
   },
   {
+    name: "Hahndorf",
+    projects: [
+      {
+        src: "/projects/hahndorf-bathroom.jpg",
+        alt: "Bathroom with feature wall light between two mirrors in Hahndorf",
+        blurb: "Bathroom feature wall light, switches and power points.",
+      },
+      {
+        src: "/projects/hahndorf-living.jpg",
+        alt: "Living room with ceiling fan light, downlights and electric fireplace in Hahndorf",
+        blurb: "Living room ceiling fan with light, downlights and power for the electric fireplace and TV.",
+      },
+    ],
+  },
+  {
     name: "Mitcham",
     projects: [
       {
