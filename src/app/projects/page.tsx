@@ -11,6 +11,11 @@ export const metadata: Metadata = {
 
 const projects = [
   {
+    src: "/projects/mitcham-alfresco.jpg",
+    alt: "Alfresco with ceiling fan, outdoor heaters and downlights in Mitcham",
+    blurb: "Mitcham: alfresco electrical including ceiling fan, outdoor heaters and downlights.",
+  },
+  {
     src: "/projects/tesla-ev-charger.jpg",
     alt: "Tesla three-phase EV charger installed on a wall in Mitcham",
     blurb: "Mitcham: three-phase Tesla EV charger installation.",
