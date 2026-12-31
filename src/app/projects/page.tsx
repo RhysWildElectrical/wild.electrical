@@ -63,6 +63,16 @@ const suburbs = [
         alt: "Kitchen renovation electrical fit-out, contemporary home",
         blurb: "Feature pendant lighting, new downlights and power throughout.",
       },
+      {
+        src: "/projects/mt-barker-kitchen.jpg",
+        alt: "Kitchen with woven pendant lights and downlights in Mount Barker",
+        blurb: "Kitchen with feature pendants and recessed downlights.",
+      },
+      {
+        src: "/projects/mt-barker-pantry.jpg",
+        alt: "Butler pantry with LED strip lighting under timber cabinets in Mount Barker",
+        blurb: "LED strip lighting under the pantry cabinets.",
+      },
     ],
   },
   {
