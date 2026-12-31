@@ -12,9 +12,11 @@ export const site = {
   abn: "98 749 910 248",
   licence: "PGE228784",
   hours: "7am to 5pm, with 24-hour callouts available.",
-  social: {
-    facebook: "",
-    instagram: "",
+    social: {
+    facebook: "https://www.facebook.com/profile.php?id=61594899235794",
+    instagram: "https://www.instagram.com/wild_electrical/",
+    googleReview: "https://g.page/r/CVk3Qfa-aAiAEBM/review",
+  },
   },
 };
 
