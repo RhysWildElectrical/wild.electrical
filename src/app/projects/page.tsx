@@ -83,6 +83,11 @@ const suburbs = [
         alt: "Kitchen renovation electrical fit-out, character home",
         blurb: "Complete home renovation, fully rewired with linear LED lighting.",
       },
+      {
+        src: "/projects/norwood-hallway.jpg",
+        alt: "Hallway with recessed downlights linking old and new parts of a Norwood home",
+        blurb: "Recessed downlights and smoke alarm in the new hallway.",
+      },
     ],
   },
   {
