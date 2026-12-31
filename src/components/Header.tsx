@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { FaFacebook, FaInstagram } from "react-icons/fa";
+import { FaFacebook, FaGoogle, FaInstagram } from "react-icons/fa";
 import Container from "./Container";
 import { navLinks, site } from "@/lib/site";
 
@@ -69,6 +69,16 @@ export default function Header() {
             className="text-white transition hover:text-wild-sky"
           >
             <FaInstagram className="h-7 w-7" />
+          </a>
+          <a
+            href={site.social.googleReview}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Leave Wild Electrical a Google review"
+            title="Leave us a Google review"
+            className="text-white transition hover:text-wild-sky"
+          >
+            <FaGoogle className="h-7 w-7" />
           </a>
         </div>
 
