@@ -31,7 +31,7 @@ const suburbs = [
       {
         src: "/projects/flaxley-entrance.jpg",
         alt: "Front entrance with black wall light and hallway downlights in Flaxley",
-        blurb: "All new Exterior wall lights and downlights through the entry.",
+        blurb: "All new exterior wall lights and downlights through the entry.",
       },
     ],
   },
@@ -47,6 +47,11 @@ const suburbs = [
         src: "/projects/hahndorf-living.jpg",
         alt: "Living room with ceiling fan light, downlights and electric fireplace in Hahndorf",
         blurb: "Living room ceiling fan with light, downlights and power for the electric fireplace and TV.",
+      },
+      {
+        src: "/projects/hahndorf-entrance.jpg",
+        alt: "Entrance with downlights on a raked ceiling in Hahndorf",
+        blurb: "Downlights through the entry and raked ceiling living area.",
       },
     ],
   },
