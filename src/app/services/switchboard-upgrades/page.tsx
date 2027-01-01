@@ -50,6 +50,21 @@ const jobs = [
   },
 ];
 
+const questions = [
+  {
+    q: "How do I know if my switchboard needs upgrading?",
+    a: "Common signs are ceramic or rewireable fuses, no safety switches, circuit breakers that keep tripping, or heat marks or a burning smell at the switchboard. Adding solar, air conditioning or a renovation can also mean your switchboard needs an upgrade.",
+  },
+  {
+    q: "What does a switchboard upgrade from Wild Electrical involve?",
+    a: "Wild Electrical inspects your existing switchboard, replaces old fuses with circuit breakers, installs safety switches, then tests the work and provides a certificate of compliance.",
+  },
+  {
+    q: "Which areas does Wild Electrical upgrade switchboards in?",
+    a: "Wild Electrical is based in Mount Barker and upgrades switchboards for homes and businesses across the Adelaide Hills, Metropolitan Adelaide and the Fleurieu Peninsula.",
+  },
+];
+
 export default function SwitchboardUpgradesPage() {
   return (
     <>
@@ -99,7 +114,27 @@ export default function SwitchboardUpgradesPage() {
         </Container>
       </section>
 
-      <section className="pb-14 sm:pb-20">
+      <section className="bg-wild-fog py-14 sm:py-20">
+        <Container>
+          <h2 className="font-display text-2xl text-wild-purple">
+            Common questions
+          </h2>
+          <div className="mt-6 max-w-3xl space-y-6">
+            {questions.map((item) => (
+              <div key={item.q}>
+                <h3 className="font-bold text-wild-purple">{item.q}</h3>
+                <p className="mt-2">{item.a}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-8 flex flex-wrap gap-6 text-sm font-bold text-wild-pink">
+            <Link href="/services">All electrical services →</Link>
+            <Link href="/projects">Recent projects →</Link>
+          </p>
+        </Container>
+      </section>
+
+      <section className="py-14 sm:py-20">
         <Container>
           <h2 className="font-display text-2xl text-wild-purple">
             Recent switchboard work
