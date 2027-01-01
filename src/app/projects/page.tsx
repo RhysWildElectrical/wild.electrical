@@ -65,7 +65,7 @@ const suburbs = [
       },
       {
         src: "/projects/bedroom-lighting.jpg",
-        alt: "Bedroom with recessed ceiling LED lighting and hanging bedside pendants",
+        alt: "Bedroom with recessed ceiling LED lighting and hanging bedside pendants in Mitcham",
         blurb: "Bedroom feature lighting with indirect LED strip lighting in the recessed ceiling, downlights and bedside hanging pendants.",
       },
     ],
@@ -75,7 +75,7 @@ const suburbs = [
     projects: [
       {
         src: "/projects/project-2.jpg",
-        alt: "Kitchen renovation electrical fit-out, contemporary home",
+        alt: "Kitchen with pendant lighting and downlights in a contemporary Mount Barker home",
         blurb: "Feature pendant lighting, new downlights and power throughout.",
       },
       {
@@ -95,7 +95,7 @@ const suburbs = [
     projects: [
       {
         src: "/projects/project-1.jpg",
-        alt: "Kitchen renovation electrical fit-out, character home",
+        alt: "Renovated kitchen with linear LED lighting in a Norwood character home",
         blurb: "Complete home renovation, fully rewired with linear LED lighting.",
       },
       {
@@ -110,7 +110,7 @@ const suburbs = [
     projects: [
       {
         src: "/projects/project-3.jpg",
-        alt: "Kitchen renovation electrical fit-out, hillside home",
+        alt: "New kitchen with downlights and power points in a Wattle Park hillside home",
         blurb: "Brand new kitchen overlooking the city, including downlights, new switches and power points.",
       },
     ],
