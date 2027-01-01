@@ -118,6 +118,11 @@ const suburbs = [
         alt: "Hallway with recessed downlights linking old and new parts of a Norwood home",
         blurb: "Downlights in the new hallway.",
       },
+      {
+        src: "/projects/norwood-north-kitchen.jpg",
+        alt: "Kitchen with two pendant lights, a suspended linear LED light and downlights in Norwood",
+        blurb: "Kitchen with feature pendants, suspended linear LED lighting and downlights.",
+      },
     ],
   },
   {
