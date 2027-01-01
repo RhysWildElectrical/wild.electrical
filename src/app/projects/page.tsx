@@ -23,6 +23,16 @@ const suburbs = [
         alt: "Open plan living area and kitchen with downlights in Flaxley",
         blurb: "Downlights throughout the open plan living and kitchen area.",
       },
+      {
+        src: "/projects/flaxley-kitchen-living.jpg",
+        alt: "Kitchen island with sage green cabinets and downlights through to the living area in Flaxley",
+        blurb: "New kitchen with downlights through to the living area.",
+      },
+      {
+        src: "/projects/flaxley-entrance.jpg",
+        alt: "Front entrance with black wall light and hallway downlights in Flaxley",
+        blurb: "Exterior wall light at the front door and downlights through the entry.",
+      },
     ],
   },
   {
@@ -45,7 +55,7 @@ const suburbs = [
     projects: [
       {
         src: "/projects/mitcham-alfresco.jpg",
-        alt: "Alfresco with ceiling fan, outdoor heaters and downlights in Mitcham",
+        alt: "Alfresco with louvre roof, ceiling fan, outdoor heaters and downlights in Mitcham",
         blurb: "Alfresco electrical including a ceiling fan, outdoor heaters, downlights, and complete wiring and commissioning of the louvre roof.",
       },
       {
