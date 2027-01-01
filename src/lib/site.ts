@@ -9,7 +9,7 @@ export const site = {
   email: "rhys@wildelectrical.au",
   serviceArea: "Servicing the Adelaide Hills, Metropolitan Adelaide & Fleurieu Peninsula",
   address: "Mount Barker, South Australia",
-  abn: "98 749 910 248",
+  abn: "70 703 656 875",
   licence: "PGE228784",
   hours: "7am to 5pm, with 24-hour callouts available.",
     social: {
