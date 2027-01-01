@@ -46,7 +46,7 @@ const suburbs = [
       {
         src: "/projects/mitcham-alfresco.jpg",
         alt: "Alfresco with ceiling fan, outdoor heaters and downlights in Mitcham",
-        blurb: "Alfresco electrical including ceiling fan, outdoor heaters and downlights.",
+        blurb: "Alfresco electrical including ceiling fan, outdoor heaters, Downlights and Louvre Roof.",
       },
       {
         src: "/projects/tesla-ev-charger.jpg",
@@ -56,17 +56,17 @@ const suburbs = [
       {
         src: "/projects/mitcham-kitchen.jpg",
         alt: "Kitchen with downlights and LED strip lighting in Mitcham",
-        blurb: "Kitchen lighting including recessed downlights and LED strip lighting.",
+        blurb: "Kitchen lighting including downlights and LED strip lighting.",
       },
       {
         src: "/projects/mitcham-living.jpg",
         alt: "Living area with pendant light and lit stairs in Mitcham",
-        blurb: "Feature pendant, recessed downlights and LED strip lighting on the stairs.",
+        blurb: "Feature pendant, downlights and LED strip lighting on the stairs.",
       },
       {
         src: "/projects/bedroom-lighting.jpg",
         alt: "Bedroom with recessed ceiling LED lighting and hanging bedside pendants in Mitcham",
-        blurb: "Bedroom feature lighting with indirect LED strip lighting in the recessed ceiling, downlights and bedside hanging pendants.",
+        blurb: "Bedroom feature lighting with indirect LED strip lighting in the ceiling, downlights and pendants.",
       },
     ],
   },
@@ -81,7 +81,7 @@ const suburbs = [
       {
         src: "/projects/mt-barker-kitchen.jpg",
         alt: "Kitchen with woven pendant lights and downlights in Mount Barker",
-        blurb: "Kitchen with feature pendants and recessed downlights.",
+        blurb: "Kitchen with feature pendants and downlights.",
       },
       {
         src: "/projects/mt-barker-pantry.jpg",
@@ -101,7 +101,7 @@ const suburbs = [
       {
         src: "/projects/norwood-hallway.jpg",
         alt: "Hallway with recessed downlights linking old and new parts of a Norwood home",
-        blurb: "Recessed downlights and smoke alarm in the new hallway.",
+        blurb: "Downlights in the new hallway.",
       },
     ],
   },
