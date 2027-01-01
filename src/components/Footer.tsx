@@ -109,7 +109,7 @@ export default function Footer() {
       <div className="border-t border-white/10 py-6">
         <Container className="flex flex-col items-center justify-between gap-2 text-xs text-white/60 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} Wild Electrical. {site.abn !== "" ? site.abn : ""}
+            © {new Date().getFullYear()} Wild Electrical Pty Ltd. ABN {site.abn}
           </p>
           <p>
             Licence {site.licence} ·{" "}
