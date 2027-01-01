@@ -31,7 +31,7 @@ const suburbs = [
       {
         src: "/projects/flaxley-entrance.jpg",
         alt: "Front entrance with black wall light and hallway downlights in Flaxley",
-        blurb: "Exterior wall light at the front door and downlights through the entry.",
+        blurb: "All new Exterior wall lights and downlights through the entry.",
       },
     ],
   },
