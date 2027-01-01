@@ -46,7 +46,7 @@ const suburbs = [
       {
         src: "/projects/mitcham-alfresco.jpg",
         alt: "Alfresco with ceiling fan, outdoor heaters and downlights in Mitcham",
-        blurb: "Alfresco electrical including ceiling fan, outdoor heaters, Downlights including the wiring and commissioning of the Louvre Roof.",
+        blurb: "Alfresco electrical including a ceiling fan, outdoor heaters, downlights, and complete wiring and commissioning of the louvre roof.",
       },
       {
         src: "/projects/tesla-ev-charger.jpg",
