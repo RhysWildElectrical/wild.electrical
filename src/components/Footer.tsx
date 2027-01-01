@@ -111,7 +111,17 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} Wild Electrical. {site.abn !== "" ? site.abn : ""}
           </p>
-          <p>{site.licence}</p>
+          <p>
+            Licence {site.licence} ·{" "}
+            <a
+              href="https://cbs.sa.gov.au/find-a-licence-holder"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-white"
+            >
+              Verify on the CBS register
+            </a>
+          </p>
         </Container>
       </div>
     </footer>
