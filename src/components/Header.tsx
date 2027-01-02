@@ -47,7 +47,7 @@ export default function Header() {
             href="/contact"
             className="rounded-full bg-wild-pink px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-white transition hover:brightness-110"
           >
-            Get a Quote
+            Get a Free Quote
           </Link>
         </div>
 
@@ -121,7 +121,7 @@ export default function Header() {
               onClick={() => setOpen(false)}
               className="mt-2 rounded-full bg-wild-pink px-5 py-3 text-center text-sm font-bold uppercase tracking-wide text-white"
             >
-              Get a Quote
+              Get a Free Quote
             </Link>
           </Container>
         </div>
