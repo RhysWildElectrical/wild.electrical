@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Electrician in South Australia | Wild Electrical",
   description:
-    "Licensed South Australian electricians for homes, businesses, industry, solar and air conditioning. Contact Wild Electrical for a quote.",
+    "Licensed South Australian electricians for homes, businesses, industry, solar and air conditioning. Contact Wild Electrical for a free quote.",
 };
 import Container from "@/components/Container";
 import ServiceCard from "@/components/ServiceCard";
@@ -44,7 +44,7 @@ export default function Home() {
               href="/contact"
               className="rounded-full bg-wild-pink px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition hover:brightness-110"
             >
-              Get a Quote
+              Get a Free Quote
             </Link>
             <a
               href={site.phoneHref}
@@ -131,7 +131,7 @@ export default function Home() {
             <div className="text-center">
               <h3 className="font-display text-lg">Straight Answers</h3>
               <p className="mt-2 text-sm text-white/75">
-                Clear quotes and honest advice on what a job actually needs.
+                Free, clear quotes and honest advice on what a job actually needs.
               </p>
             </div>
             <div className="text-center">
